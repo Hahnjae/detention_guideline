@@ -702,7 +702,7 @@
                                  <div class="absolute -left-4 top-0 h-full w-8 transform -rotate-45" style="background-color: ${point.type === '법률' ? '#E1C5A8' : (point.type === '판례' ? '#50C396' : (point.type === '지침' ? '#B1CDE9' : '#E1B400'))}; opacity: 0.2;"></div>
                                 <span class="relative z-10 text-xs font-bold uppercase px-3 py-1 rounded-full text-white ${
                                     point.type === '법률' ? 'bg-[#E1C5A8]' : 
-                                    (point.type === '판례' ? 'bg-[#50C396]' : 
+                                    (point.type === '판례' ? '#50C396]' : 
                                     (point.type === '지침' ? 'bg-[#B1CDE9]' :
                                     'bg-[#E1B400]'))
                                 }">
@@ -804,7 +804,8 @@
                 let chatHistory = [];
                 chatHistory.push({ role: "user", parts: [{ text: contextPrompt }, {text: `Question: ${userQuestion}`}] });
                 const payload = { contents: chatHistory };
-                const apiKey = "" 
+                // IMPORTANT: Replace with your own API key for deployment
+                const apiKey = "AIzaSyCzDN8yAAc1r-UBbOWGnaaQv57p5hwxA5Y"
                 const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
                 
                 const response = await fetch(apiUrl, {
